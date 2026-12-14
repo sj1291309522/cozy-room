@@ -116,8 +116,9 @@ export function change(list, i) {
     let x = o.x - old.x,
       z = o.z - old.z;
     if (Math.abs(x) > u / 2 || Math.abs(z) > v / 2) return o;
-    for (let n = 0; n < (i.r - old.r + 4) % 4; n++) [x, z] = [z, -x];
-    return { ...o, x: i.x + x, z: i.z + z };
+    const turns = (i.r - old.r + 4) % 4;
+    for (let n = 0; n < turns; n++) [x, z] = [z, -x];
+    return { ...o, x: i.x + x, z: i.z + z, r: (o.r + turns) % 4 };
   });
   return settle(next);
 }
