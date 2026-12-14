@@ -15,7 +15,8 @@ try {
   await page.goto("http://127.0.0.1:5173");
   await page.waitForSelector(".strip img", { timeout: 15000 });
   await page.waitForTimeout(1800);
-  await page.screenshot({ path: "preview.png" });
+  if (process.argv.includes("--update-previews"))
+    await page.screenshot({ path: "preview.png" });
   await page.mouse.move(707, 539);
   await page.mouse.down();
   await page.mouse.move(647, 581, { steps: 8 });
@@ -27,7 +28,8 @@ try {
   await page.getByTitle("撤销").click();
   await page.setViewportSize({ width: 390, height: 844 });
   await page.waitForTimeout(900);
-  await page.screenshot({ path: "mobile.png" });
+  if (process.argv.includes("--update-previews"))
+    await page.screenshot({ path: "mobile.png" });
   const click = (name) =>
     page.getByRole("button", { name, exact: true }).click();
   const state = () =>

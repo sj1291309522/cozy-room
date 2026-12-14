@@ -1,10 +1,14 @@
 # Cozy Room · 我的小屋
 
-用鼠标或触屏布置一间暖色 3D 微缩小屋。所有模型由代码生成，房间保存在本机浏览器，无需后端或账号。
+[English](README.en.md) · [手机预览](mobile.png) · [参与开发](CONTRIBUTING.md) · [反馈问题](https://github.com/sj1291309522/cozy-room/issues/new/choose)
+
+[![CI](https://github.com/sj1291309522/cozy-room/actions/workflows/ci.yml/badge.svg)](https://github.com/sj1291309522/cozy-room/actions/workflows/ci.yml) [![MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+
+从客厅、卧室或工作室开始，挑选 30 款家具和摆件，自由调整灯光，导出 2048 × 2048 PNG。所有模型由代码生成，房间保存在本机浏览器，无需后端或账号。
 
 ![休闲客厅桌面预览](preview.png)
 
-[查看手机界面](mobile.png)
+第一次体验可以试试把马克杯放到写字桌上，选中桌子按 R 旋转，再切换到黄昏查看光影。
 
 ## 本地运行
 
@@ -37,4 +41,6 @@ npm test
 npm run build
 ```
 
-启动默认端口的开发服务器后，在装有 Chrome 的本机另开终端运行 `npm run test:browser`。该测试会更新两张 README 预览图，并检查拖放、编辑、模板切换与 PNG 下载。
+安装 Chrome 并启动开发服务器后，在另一个终端运行 `npm run test:browser`，验证拖放、编辑、模板切换与 PNG 下载。详见[测试和预览图更新说明](CONTRIBUTING.md)。
+
+项目自有代码和模型生成逻辑采用 [MIT 许可证](LICENSE)。第三方依赖保留各自的许可证。
