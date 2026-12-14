@@ -12,7 +12,7 @@ try {
   page.on("console", (m) => {
     if (m.type() === "error") console.log(m.text().slice(0, 300));
   });
-  await page.goto("http://127.0.0.1:5173");
+  await page.goto(process.env.COZY_URL || "http://127.0.0.1:5173");
   await page.waitForSelector(".strip img", { timeout: 15000 });
   await page.waitForTimeout(1800);
   if (process.argv.includes("--update-previews"))

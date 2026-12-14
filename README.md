@@ -1,6 +1,6 @@
 # Cozy Room · 我的小屋
 
-[English](README.en.md) · [手机预览](mobile.png) · [参与开发](CONTRIBUTING.md) · [反馈问题](https://github.com/sj1291309522/cozy-room/issues/new/choose)
+[**在线体验**](https://sj1291309522.github.io/cozy-room/) · [English](README.en.md) · [手机预览](mobile.png) · [参与开发](CONTRIBUTING.md) · [反馈问题](https://github.com/sj1291309522/cozy-room/issues/new/choose)
 
 [![CI](https://github.com/sj1291309522/cozy-room/actions/workflows/ci.yml/badge.svg)](https://github.com/sj1291309522/cozy-room/actions/workflows/ci.yml) [![MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 

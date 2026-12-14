@@ -1,6 +1,6 @@
 # Cozy Room
 
-[简体中文](README.md) · [Mobile preview](mobile.png) · [Contributing](CONTRIBUTING.md) · [MIT](LICENSE)
+[**Try Cozy Room**](https://sj1291309522.github.io/cozy-room/) · [简体中文](README.md) · [Mobile preview](mobile.png) · [Contributing](CONTRIBUTING.md) · [MIT](LICENSE)
 
 Arrange a miniature 3D room in your browser. Start with a living room, bedroom or studio, choose from 30 objects, and save a 2048 × 2048 PNG. The interface is in Chinese. No account or backend is required.
 
