@@ -1,0 +1,514 @@
+@import "tailwindcss";
+:root {
+  font:
+    15px "PingFang SC",
+    "Microsoft Yahei",
+    sans-serif;
+  color: #573d32;
+  --accent: #ef764b;
+  --edge: clamp(16px, 2.65vw, 52px);
+}
+main {
+  height: 100dvh;
+  overflow: hidden;
+  position: relative;
+  background: radial-gradient(ellipse at 50% 40%, #fffaf0 10%, #f8eee0 92%);
+}
+main:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(#bb945833 1px, transparent 1.3px) 50% 50%/24px
+    24px;
+  mask-image: linear-gradient(
+    transparent 6%,
+    black 30%,
+    black 73%,
+    transparent
+  );
+}
+.stage {
+  position: absolute;
+  inset: 67px 0 137px;
+  touch-action: none;
+}
+.hiddenView .stage {
+  inset: 0;
+}
+button,
+.brand,
+footer,
+.decor > div,
+.colors {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+button {
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.18s;
+  border-radius: 13px;
+  min-width: 40px;
+  height: 42px;
+}
+button:hover:not(:disabled),
+.active {
+  background: #ffeddf;
+  color: #e86536;
+}
+button:active {
+  transform: scale(0.93);
+}
+button:disabled {
+  opacity: 0.34;
+  cursor: default;
+}
+svg {
+  stroke-width: 1.9;
+  width: 21px;
+  height: 21px;
+}
+header {
+  position: absolute;
+  inset: 24px var(--edge) auto;
+  gap: 20px;
+}
+.brand {
+  font:
+    610 31px "Fredoka Variable",
+    sans-serif;
+  letter-spacing: -1px;
+  gap: 11px;
+}
+.brand i {
+  background: var(--accent);
+  color: white;
+  padding: 8px;
+  border-radius: 15px;
+  transform: rotate(-7deg);
+}
+.brand svg {
+  width: 27px;
+  height: 27px;
+  stroke-width: 2.4;
+}
+.templates {
+  position: relative;
+  border-left: 1px solid #dccbbb;
+  padding-left: 16px;
+}
+.templates > button {
+  padding: 0 10px;
+  height: 32px;
+  font-size: 15px;
+}
+.templates svg {
+  width: 16px;
+}
+.card,
+.save {
+  background: #fffdf9;
+  box-shadow:
+    0 7px 24px #86511f10,
+    0 2px 5px #71401009;
+  border: 1px solid #fff;
+  border-radius: 22px;
+}
+.save {
+  background: var(--accent);
+  border: none;
+  color: white;
+  padding: 0 21px;
+  height: 46px;
+  border-radius: 24px;
+  box-shadow: 0 5px 12px #ee774333;
+}
+.save:hover:not(:disabled) {
+  background: #dd643c;
+  color: white;
+}
+nav,
+aside {
+  position: absolute;
+  top: calc(50% - 32px);
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+}
+nav {
+  left: var(--edge);
+  gap: 5px;
+  padding: 9px;
+}
+nav button {
+  width: 62px;
+  height: 66px;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+}
+nav svg {
+  width: 24px;
+  height: 24px;
+}
+nav .active,
+nav .active:hover:not(:disabled) {
+  background: #ffeadb;
+  color: #e75d2d;
+}
+aside {
+  right: var(--edge);
+  gap: 13px;
+}
+aside .card,
+.return.card {
+  padding: 4px;
+  border-radius: 17px;
+}
+aside button {
+  width: 44px;
+  height: 44px;
+}
+aside > div:first-child {
+  color: #e9882b;
+}
+aside > div:first-child svg {
+  width: 25px;
+  height: 25px;
+}
+hr {
+  border-color: #eee3da;
+  margin: 2px 7px;
+}
+footer {
+  position: absolute;
+  bottom: 23px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(900px, 84vw);
+  height: 119px;
+  padding: 10px 5px;
+  gap: 1px;
+  border-radius: 25px !important;
+}
+.strip {
+  display: flex;
+  overflow: auto;
+  gap: 10px;
+  scrollbar-width: none;
+  scroll-snap-type: x mandatory;
+}
+.strip button {
+  flex-direction: column;
+  background: #f8f2e9;
+  border-radius: 15px;
+  flex: 0 0 calc((100% - 70px) / 8);
+  height: 96px;
+  gap: 3px;
+  font-size: 13px;
+  scroll-snap-align: start;
+  white-space: nowrap;
+}
+.strip img {
+  height: 65px;
+  width: 100%;
+  object-fit: contain;
+  transition: 0.2s;
+}
+.strip button:hover img {
+  transform: translateY(-3px) scale(1.05);
+}
+.help,
+.return {
+  position: absolute;
+  bottom: 30px;
+  right: var(--edge);
+  color: #967f69;
+}
+.popup,
+.light,
+.guide,
+.edit,
+.colors,
+.replace,
+.toast {
+  position: absolute;
+  padding: 14px;
+  z-index: 3;
+}
+.popup {
+  left: 10px;
+  top: 45px;
+  width: 202px;
+}
+.popup button {
+  width: 100%;
+  justify-content: space-between;
+  padding: 0 12px;
+}
+small {
+  display: block;
+  color: #937966;
+  margin: 10px 5px 3px;
+}
+.light,
+.guide {
+  right: calc(var(--edge) + 67px);
+  top: 27%;
+  width: 265px;
+  padding: 20px;
+  line-height: 1.8;
+}
+.light button {
+  font-size: 13px;
+  flex: 1;
+  margin: 12px 0;
+}
+input {
+  width: 100%;
+  accent-color: var(--accent);
+}
+.guide {
+  top: auto;
+  bottom: 120px;
+  font-size: 14px;
+}
+.guide p {
+  margin: 9px 0;
+}
+.edit,
+.colors,
+.toast,
+.replace {
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.edit {
+  top: 80px;
+  padding: 4px 9px;
+  font-size: 13px;
+}
+.edit b {
+  margin: 0 10px;
+}
+.colors {
+  top: 58px;
+}
+.colors button,
+.decor button {
+  min-width: 25px;
+  height: 25px;
+  border: 1px solid #68432618;
+}
+.decor {
+  display: grid;
+  gap: 15px;
+}
+.toast,
+.replace {
+  bottom: 155px;
+  background: #533928e8;
+  color: white;
+  border-radius: 22px;
+  padding: 10px 19px;
+  font-size: 14px;
+}
+@media (max-width: 1000px) {
+  .strip button {
+    flex-basis: calc((100% - 50px) / 6);
+  }
+}
+@media (max-width: 720px) {
+  header {
+    inset: 12px 12px auto;
+    gap: 6px;
+  }
+  .brand {
+    font-size: 22px;
+    gap: 6px;
+  }
+  .brand i {
+    padding: 6px;
+    border-radius: 11px;
+  }
+  .brand svg {
+    width: 22px;
+    height: 22px;
+  }
+  .templates {
+    position: absolute;
+    left: 0;
+    top: 49px;
+    border: 0;
+    padding: 0;
+  }
+  .templates > button {
+    font-size: 13px;
+  }
+  .save {
+    font-size: 12px;
+    height: 36px;
+    padding: 0 12px;
+    gap: 5px;
+  }
+  .actions button {
+    min-width: 30px;
+  }
+  nav {
+    top: auto;
+    bottom: 122px;
+    left: 50%;
+    transform: translateX(-50%);
+    flex-direction: row;
+    gap: 4px;
+    padding: 4px;
+  }
+  nav button {
+    width: 16vw;
+    height: 51px;
+    font-size: 11px;
+    gap: 1px;
+  }
+  nav svg {
+    width: 20px;
+    height: 20px;
+  }
+  footer {
+    width: 96%;
+    bottom: 9px;
+    height: 103px;
+  }
+  .strip button {
+    flex-basis: 75px;
+    font-size: 12px;
+    height: 84px;
+  }
+  .strip img {
+    height: 56px;
+  }
+  footer > button {
+    min-width: 22px;
+  }
+  aside {
+    top: 64px;
+    right: 10px;
+    flex-direction: row;
+    transform: none;
+    gap: 6px;
+  }
+  aside .card {
+    display: flex;
+    padding: 2px;
+  }
+  aside button {
+    width: 34px;
+    min-width: 34px;
+    height: 34px;
+  }
+  hr {
+    display: none;
+  }
+  .stage {
+    inset: 108px 0 182px;
+  }
+  .edit {
+    top: 111px;
+  }
+  .toast,
+  .replace {
+    bottom: 193px;
+  }
+  .help {
+    bottom: 184px;
+    right: 8px;
+  }
+  .light,
+  .guide {
+    right: 14px;
+    top: 111px;
+    bottom: auto;
+  }
+  .decor > div {
+    gap: 5px;
+    font-size: 12px;
+  }
+  .decor button {
+    min-width: 21px;
+    height: 21px;
+  }
+}
+@media (max-height: 600px) and (orientation: landscape) {
+  nav {
+    flex-direction: row;
+    top: 50%;
+    left: 3px;
+    flex-wrap: wrap;
+    width: 100px;
+    gap: 1px;
+  }
+  nav button {
+    height: 43px;
+    width: 40px;
+    font-size: 10px;
+  }
+  header {
+    top: 4px;
+  }
+  footer {
+    height: 75px;
+    bottom: 5px;
+  }
+  .strip button {
+    height: 65px;
+  }
+  .strip img {
+    height: 40px;
+  }
+  .stage {
+    inset: 39px 0 72px;
+  }
+  aside {
+    top: 50%;
+    right: 6px;
+    flex-direction: column;
+    transform: translateY(-50%);
+    gap: 4px;
+  }
+  aside button {
+    height: 30px;
+  }
+  .edit {
+    top: 51px;
+  }
+}
+header,
+.actions,
+.edit,
+.light > div {
+  display: flex;
+  align-items: center;
+}
+.actions {
+  margin-left: auto;
+  gap: 4px;
+}
+.light > div {
+  justify-content: space-between;
+}
+@media (max-width: 370px) {
+  .brand {
+    font-size: 18px;
+  }
+  .save {
+    padding: 0 7px;
+  }
+  .edit b {
+    display: none;
+  }
+  .colors {
+    gap: 4px;
+  }
+}
